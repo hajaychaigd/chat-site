@@ -1,81 +1,192 @@
-from pathlib import Path
 
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عائشة… حكاية قلبي ❤️</title>
+<title>عائشة ❤️ حكاية قلبي</title>
+
 <style>
-*{box-sizing:border-box}
-:root{--rose:#e84d83;--wine:#6e2145;--soft:#fff0f5}
-body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#702344;background:linear-gradient(145deg,#fff4f8,#f8d9e7 55%,#f3c5d8);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 15%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff8 0 2px,transparent 3px);background-size:90px 90px;pointer-events:none}
-main{position:relative;width:min(760px,93%);margin:28px auto;padding:clamp(22px,5vw,48px);text-align:center;background:#fffafce8;border:1px solid #fff;border-radius:30px;box-shadow:0 22px 70px #8d315126}
-.eyebrow{letter-spacing:2px;color:#b66b89;font-size:.85rem}
-h1{font-size:clamp(2.5rem,9vw,4.8rem);margin:12px 0;color:var(--rose);text-shadow:0 5px 18px #e84d8324}
-.sub{font-size:1.13rem;line-height:2;color:#92516d}
-.bigheart{font-size:58px;display:inline-block;filter:drop-shadow(0 7px 12px #e84d8344);animation:beat 1.25s infinite}
-.divider{margin:27px auto;width:75%;height:1px;background:linear-gradient(90deg,transparent,#e9a0ba,transparent)}
-h2{font-size:1.4rem;color:#b9366b;margin-bottom:10px}
-.letter{padding:24px 20px;border-radius:22px;background:linear-gradient(135deg,#fff0f5,#fff8fb);border:1px solid #f8d5e2;line-height:2.15;font-size:1.08rem;text-align:center}
-.quote{font-family:Georgia,serif;color:#d34b7b;font-size:1.35rem;margin:24px 0 8px;line-height:1.8}
-button{font-family:inherit;border:0;border-radius:999px;padding:15px 25px;margin:12px 5px 0;background:linear-gradient(135deg,#f477a4,#c92e69);color:white;font-size:1rem;box-shadow:0 9px 22px #c92e6933;cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-2px)}
-#secret{display:none;margin:22px auto 0;padding:22px;border-radius:20px;background:#fff0f6;border:1px dashed #df83a5;line-height:2;font-size:1.08rem;animation:appear .6s ease}
-.signature{margin-top:26px;color:#a45b79;line-height:2}
-footer{font-size:.8rem;color:#bd8099;margin-top:22px}
-.petal{position:fixed;top:-35px;pointer-events:none;z-index:2;animation:fall linear infinite;opacity:.7}
-@keyframes beat{50%{transform:scale(1.16)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe0eb, #fff5f8, #f7c5d9);
+  color: #792447;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 35px 22px;
+  background: rgba(255,255,255,.9);
+  border-radius: 30px;
+  box-shadow: 0 10px 40px #b34b7040;
+}
+
+.heart {
+  font-size: 65px;
+  animation: heartbeat 1.3s infinite;
+}
+
+h1 {
+  font-size: 55px;
+  color: #e84d83;
+  margin: 15px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 2;
+}
+
+.message {
+  background: #fff0f5;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 25px;
+  line-height: 2.2;
+}
+
+button {
+  background: linear-gradient(135deg, #f477a4, #c92e69);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 18px;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+#surprise {
+  display: none;
+  background: #ffe4ef;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 20px;
+  line-height: 2;
+}
+
+.floating-heart {
+  position: fixed;
+  top: -30px;
+  animation: fall 10s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
 </style>
 </head>
+
 <body>
-<main>
-  <div class="eyebrow">رسالة صغيرة… بمشاعر كبيرة</div>
-  <div class="bigheart">❤️</div>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
   <h1>عائشة</h1>
-  <div class="sub">لو كان للحب عنوان، فأنا قلبي اختار اسمك.<br>ولو كان للجمال حكاية، فابتسامتك أول سطر فيها.</div>
-  <div class="divider"></div>
-  <h2>إلى صاحبة أجمل مكان في قلبي 💗</h2>
-  <section class="letter">
-    عائشة،<br><br>
-    مش عارف أبدأ كلامي منين، لأن مهما كتبت هيفضل جوايا كلام أكبر من الحروف.<br>
-    بس عايزك تعرفي إنك مش مجرد شخص عدى في حياتي… إنتِ بقيتي من أجمل تفاصيلها.<br><br>
-    بحب ضحكتك، وبحب وجودك، وبحب حتى اللحظات العادية اللي بتبقى حلوة لمجرد إنك فيها.<br>
-    نفسي أشوفك دايمًا سعيدة، وأكون سبب في ابتسامة ترسم النور على وشك.<br><br>
-    ولو الأيام اتغيرت، أتمنى يفضل بينا الود والاهتمام، ونفضل نختار بعض كل يوم من جديد.
-  </section>
-  <div class="quote">«في وسط زحمة الدنيا… قلبي بيرتاح لما يفتكرِك»</div>
-  <button onclick="showLove()">عائشة، افتحي المفاجأة 💌</button>
-  <div id="secret">
-    <div style="font-size:2rem">🌹❤️🌹</div>
-    <strong>رسالة سرية ليكي</strong><br>
-    إنتِ غالية، ووجودك له معنى حلو عندي.<br>
-    ولو أقدر أقدملك حاجة، هتكون أيام مليانة ضحك وراحة وذكريات حلوة.<br>
-    <span style="color:#d13e75">بحب أقولك: إنتِ حكاية قلبي الحلوة.</span>
+
+  <p>
+    لو كان للحب عنوان، فأنا قلبي اختار اسمك.
+    <br>
+    إنتِ أجمل حكاية في حياتي 🌹
+  </p>
+
+  <div class="message">
+
+    <h2>إلى صاحبة أجمل مكان في قلبي 💗</h2>
+
+    عائشة...
+
+    <br><br>
+
+    مش عارف أبدأ كلامي منين،
+    لأن مهما كتبت هيفضل جوايا كلام أكبر من الحروف.
+
+    <br><br>
+
+    إنتِ مش مجرد شخص عدى في حياتي،
+    إنتِ بقيتي من أجمل تفاصيلها.
+
+    <br><br>
+
+    بحب ضحكتك، وبحب وجودك،
+    وبحب اللحظات العادية اللي بتبقى حلوة لمجرد إنك فيها.
+
+    <br><br>
+
+    نفسي أشوفك دايمًا سعيدة،
+    وأكون سبب في ابتسامة على وشك.
+
   </div>
-  <div class="signature">بكل الحب،<br><strong>من شخص شايف فيكي حاجة مميزة ❤️</strong></div>
-  <footer>اتكتب مخصوص لعائشة… بكل رقة واهتمام</footer>
-</main>
+
+  <h2>❤️ بحبك يا عائشة ❤️</h2>
+
+  <button onclick="showSurprise()">
+    افتحي المفاجأة 💌
+  </button>
+
+  <div id="surprise">
+    🌹 مفاجأة ليكي يا عائشة 🌹
+
+    <br><br>
+
+    إنتِ غالية عندي،
+    وليكي مكان في قلبي محدش يقدر ياخده.
+
+    <br><br>
+
+    أتمنى نفضل نرسم ذكريات حلوة سوا.
+
+    <br><br>
+
+    بحبك ❤️
+  </div>
+
+  <p>اتعمل مخصوص ليكي بكل حب ❤️</p>
+
+</div>
+
 <script>
-function showLove(){
- const s=document.getElementById('secret');s.style.display='block';
- document.querySelector('button').textContent='بحبك يا عائشة ❤️';
+
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
 }
-for(let i=0;i<24;i++){
- const p=document.createElement('div');p.className='petal';
- p.textContent=['♥','♡','🌸','✧'][i%4];
- p.style.left=Math.random()*100+'vw';
- p.style.animationDuration=(9+Math.random()*12)+'s';
- p.style.animationDelay=(-Math.random()*18)+'s';
- p.style.fontSize=(13+Math.random()*19)+'px';
- document.body.appendChild(p);
+
+for (let i = 0; i < 20; i++) {
+
+  let heart = document.createElement("div");
+
+  heart.className = "floating-heart";
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration =
+    (5 + Math.random() * 10) + "s";
+
+  heart.style.animationDelay =
+    (-Math.random() * 10) + "s";
+
+  document.body.appendChild(heart);
+
 }
+
 </script>
+
 </body>
-</html>'''
-path = Path("/mnt/data/رسالة_رومانسية_لعائشة.html")
-path.write_text(html, encoding="utf-8")
-print("تم تجهيز النسخة الرومانسية الجديدة.")
+</html>
